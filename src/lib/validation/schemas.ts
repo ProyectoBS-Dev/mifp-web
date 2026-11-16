@@ -119,7 +119,7 @@ export const deleteVTSchema = z.object({
  */
 export const createRecursoSchema = z.object({
   tipo: z.enum(['enlace', 'pdf', 'podcast'], {
-    errorMap: () => ({ message: 'Tipo debe ser: enlace, pdf o podcast' }),
+    error: 'Tipo debe ser: enlace, pdf o podcast',
   }),
   titulo: z.string().min(3).max(200).trim(),
   descripcion: z.string().max(1000).trim().optional().nullable(),
@@ -171,7 +171,7 @@ export const gridLayoutSchema = z.object({
 export const broadcastNotificationSchema = z.object({
   tipo: z
     .enum(['sistema', 'comunicado'], {
-      errorMap: () => ({ message: 'Tipo debe ser: sistema o comunicado' }),
+      error: 'Tipo debe ser: sistema o comunicado',
     })
     .default('sistema'),
   titulo: z.string().min(5, 'Título muy corto').max(100, 'Título muy largo').trim(),
@@ -332,7 +332,7 @@ export function safeParse<T>(schema: z.ZodSchema<T>, data: unknown) {
 export function formatZodErrors(error: z.ZodError) {
   return {
     error: 'Datos inválidos',
-    details: error.errors.map((e) => ({
+    details: error.issues.map((e) => ({
       field: e.path.join('.'),
       message: e.message,
     })),

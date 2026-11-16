@@ -12,7 +12,7 @@
 
 ## Stack
 
-Next.js 16.3.6 (App Router, Turbopack, Server Components por defecto) · React 19.2.4 · TypeScript 5.9 · Supabase (PostgreSQL, Auth, Storage) · Tailwind 3.4 + shadcn/ui (estilo `new-york`) + Radix · TanStack Query 5 · Framer Motion + GSAP · fuente Onest.
+Next.js 16.4.6 (App Router, Turbopack, Server Components por defecto) · React 19.2.4 · TypeScript 5.9 · Supabase (PostgreSQL, Auth, Storage) · Tailwind 3.4 + shadcn/ui (estilo `new-york`) + Radix · TanStack Query 5 · Framer Motion + GSAP · fuente Onest.
 
 - **Estado:** URL params > React Query > estado local > Zustand (evitar)
 - **Mutaciones:** API Routes + React Query. Evita la recursión infinita de RLS al modificar `users`
